@@ -243,7 +243,8 @@ static unimrcp_param_id_t *unimrcp_param_id_create(int id, switch_memory_pool_t 
 #define AUDIO_QUEUE_SIZE (1024 * 32)
 
 /* Define to enable read/write logging and dumping of queue data to file */
-#undef MOD_UNIMRCP_DEBUG_AUDIO_QUEUE
+#define MOD_UNIMRCP_DEBUG_AUDIO_QUEUE
+// #undef MOD_UNIMRCP_DEBUG_AUDIO_QUEUE
 
 /**
  * Audio queue internals
@@ -3998,6 +3999,10 @@ static int process_rtp_config(mrcp_client_t *client, mpf_rtp_config_t *rtp_confi
 		rtp_settings->jb_config.min_playout_delay = atol(val);
 	} else if (strcasecmp(param, "max-playout-delay") == 0) {
 		rtp_settings->jb_config.max_playout_delay = atol(val);
+    } else if(strcasecmp(param,"adaptive") == 0) {
+        rtp_settings->jb_config.adaptive = atol(val);
+    } else if(strcasecmp(param,"time-skew-detection") == 0) {
+        rtp_settings->jb_config.time_skew_detection = atol(val);
 	} else if (strcasecmp(param, "codecs") == 0) {
 		const mpf_codec_manager_t *codec_manager = mrcp_client_codec_manager_get(client);
 		if (codec_manager) {
